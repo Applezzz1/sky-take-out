@@ -11,6 +11,7 @@ import com.sky.mapper.SetmealMapper;
 import com.sky.mapper.ShoppingCartMapper;
 import com.sky.service.ShoppingCartService;
 import lombok.extern.slf4j.Slf4j;
+import lombok.val;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -68,5 +69,26 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
         }
         //不存在则需要插入一条购物车数据
 
+    }
+
+    /**
+     * 查看购物车
+     * @return
+     */
+    public List<ShoppingCart> showShoppingCart() {
+        Long usedId = BaseContext.getCurrentId();
+        ShoppingCart shoppingCart= ShoppingCart.builder()
+                .userId(usedId)
+                .build();
+        List<ShoppingCart> list = shoppingCartMapper.list(shoppingCart);
+        return list;
+    }
+
+    /**
+     * 清空购物车
+     */
+    public void cleanShoppingCart() {
+        Long usedId = BaseContext.getCurrentId();
+        shoppingCartMapper.deleByUser(usedId);
     }
 }
