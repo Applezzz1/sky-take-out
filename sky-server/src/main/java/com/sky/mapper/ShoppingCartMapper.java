@@ -39,5 +39,5 @@ public interface ShoppingCartMapper {
      * @param usedId
      */
     @Delete("delete from shopping_cart where user_id = #{userId}")
-    void deleByUser(Long usedId);
+    void deleteByUserId(Long usedId);
 }

@@ -89,6 +89,6 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
      */
     public void cleanShoppingCart() {
         Long usedId = BaseContext.getCurrentId();
-        shoppingCartMapper.deleByUser(usedId);
+        shoppingCartMapper.deleteByUserId(usedId);
     }
 }
